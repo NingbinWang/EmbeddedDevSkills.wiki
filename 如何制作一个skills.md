@@ -180,87 +180,103 @@ your-skill-name/
 * 必须完全为 SKILL.md（区分大小写）
 * 不接受任何变体（SKILL.MD、skill.md 等）
 
-技能文件夹命名：
-• 使用 kebab-case：notion-project-setup 
-• 不允许空格：Notion Project Setup 
-• 不允许下划线：notion_project_setup 
-• 不允许大写字母：NotionProjectSetup 
-不包含 README.md：
-• 不要在技能文件夹中包含 README.md
-• 所有文档应放在 SKILL.md 或 references/ 中
-• 注意：通过 GitHub 分发时，你仍然需要一个仓库级别的 README 供人类用户使用 —— 请参阅分发与共享
+##### 技能文件夹命名：
+* 使用 kebab-case：notion-project-setup 
+* 不允许空格：Notion Project Setup 
+* 不允许下划线：notion_project_setup 
+* 不允许大写字母：NotionProjectSetup 
 
-YAML 前置数据：最重要的部分
-YAML 前置数据决定了 Claude 是否加载你的技能。请务必正确。
-最小必要格式
+##### 不包含 README.md：
+* 不要在技能文件夹中包含 README.md
+* 所有文档应放在 SKILL.md 或 references/ 中
+* 注意：通过 GitHub分发时，你仍然需要一个仓库级别的README供人类用户使用
 
+# 如何写skills
+
+## YAML前置数据
+YAML前置数据决定了 Claude 是否加载你的技能。请务必正确。最小必要格式
+
+```
 name: your-skill-name
-description: What it does. Use when user asks to [specific
-phrases].
-这就是你开始所需的一切。
-字段要求
+description: What it does. Use when user asks to [specific phrases].
+```
+这就是开始写skill
+
+### 字段要求
+
 名称（必填）：
-• 仅使用 kebab 格式
-• 不能有空格或大写字母
-• 应与文件夹名称一致
+* 仅使用 kebab 格式
+* 不能有空格或大写字母
+* 应与文件夹名称一致
+
 描述（必填）：
-• 必须包括以下两项：
-– 技能的功能
-– 何时使用它（触发条件）
-• 不超过 1024 个字符
-• 不要使用 XML 标签（< 或 >）
-• 包括用户可能说出的具体任务
-• 如果相关，提及文件类型
+* 必须包括以下两项：
+1. 技能的功能
+2. 何时使用它（触发条件）
+
+* 不超过 1024 个字符
+* 不要使用 XML 标签（< 或 >）
+* 包括用户可能说出的具体任务
+* 如果相关，提及文件类型
 
 许可证（可选）：
-• 如果技能是开源的则使用
-• 常见：MIT，Apache-2.0
+* 如果技能是开源的则使用
+* 常见：MIT，Apache-2.0
+
 兼容性（可选）
-• 1-500 个字符
-• 表示环境要求：例如目标产品、所需系统、软件包、网络访问需求等
+* 1-500 个字符
+* 表示环境要求：例如目标产品、所需系统、软件包、网络访问需求等
+
 元数据（可选）：
-• 任意自定义键值对
-• 建议：作者、版本、mcp-server
-• 示例：
+* 任意自定义键值对
+* 建议：作者、版本、mcp-server
+
+示例：
 ```yaml
 metadata:
 author: ProjectHub
 version: 1.0.0 mcp-server: projecthub
 ```
-安全限制
-禁止在 frontmatter 中使用：
-• XML 角括号（< >）
-• 名称中包含 "claude" 或 "anthropic" 的技能（保留）
+### 安全限制
+禁止在frontmatter中使用：
+* XML 角括号（< >）
+* 名称中包含 "claude" 或 "anthropic" 的技能（保留）
+
 原因：frontmatter 会出现在 Claude 的系统提示中。恶意内容可能会注入指令。
 
-有效的技能编写
-描述字段
-根据 Anthropic 的工程博客：“这些元数据……提供了足够的信息，让 Claude 知道何时使用每项技能，而无需将所有内容都加载到上下文中。” 这是渐进式披露的第一层。
-结构：
+### 有效的技能编写
 
-[What it does] + [When to use it] + [Key capabilities]
+#### 描述字段
+如：根据Anthropic的工程博客：“这些元数据……提供了足够的信息，让Claude知道何时使用每项技能，而无需将所有内容都加载到上下文中。”这是渐进式披露的第一层。
+
+> 结构：[What it does] + [When to use it] + [Key capabilities]
 
 良好描述示例：
-
+```
 # 良好 - 具体且可操作
 描述：分析 Figma 设计文件并生成开发交接文档。当用户上传 .fig 文件，要求“设计规格”、“组件文档”或“设计到代码交接”时使用。
 # 良好 - 包含触发短语
 描述：管理 Linear 项目工作流程，包括冲刺计划、任务创建和状态跟踪。当用户提到“冲刺”、“Linear 任务”、“项目计划”或要求“创建工单”时使用。
 # 良好 - 明确的价值主张
 描述：PayFlow 的端到端客户入职流程。处理账户创建、支付设置和订阅管理。当用户说“新客户入职”、“设置订阅”或“创建 PayFlow 账户”时使用。
-糟糕描述示例：
+```
 
+糟糕描述示例：
+```
 # 太模糊
 描述：有助于项目。
 # 缺少触发词
 描述：创建复杂的多页文档系统。
 # 太技术化，没有用户触发词
 描述：实现具有层级关系的项目实体模型。
-编写主指令
-在前置内容之后，用 Markdown 编写实际的指令。
-推荐结构：
-根据你的技能调整此模板。将括号中的部分替换为你的具体内容。
+```
 
+### 编写主指令
+
+在前置内容之后，用Markdown编写实际的指令。
+
+推荐结构：根据你的技能调整此模板。将括号中的部分替换为你的具体内容。
+```
 name: your-skill
 description: [--.]
 ---
@@ -269,10 +285,12 @@ description: [--.]
 --# Step 1: [First Major Step]
 Clear explanation of what happens.
 Example:
-```bash
 python scripts/fetch_data.py --project-id PROJECT_ID
 Expected output: [describe what success looks like]
+```
+
 核心规则（必须严格遵守）：
+```
 1. **占位符识别**：只有格式严格为 `<EMOJI_数字>` (例如 ``, ``) 的字符串才是系统占位符。
 - 操作：遇到此类占位符，**必须原样保留**，严禁翻译、修改或移除。
 
@@ -282,19 +300,20 @@ Expected output: [describe what success looks like]
 - **严禁**在输出中创造任何输入中不存在的 `<EMOJI_数字>` 占位符。
 
 3. **输出要求**：只输出翻译后的结果，不要包含任何解释、思维链或额外字符。
+```
 
-指令的最佳实践
-具体且可操作
-
-好的
-
+### 指令的最佳实践
+要具体且可操作：
+比较合适的实例：
+```
 Run `python scripts/validate.py --input {filename}` to check
 data format.
 If validation fails, common issues include:
 - Missing required fields (add them to the CSV)
 - Invalid date formats (use YYYY-MM-DD)
-坏的
-
+```
+比较不合适的实例：
+```
 Validate the data before proceeding 
 包含错误处理
 
@@ -305,19 +324,18 @@ If you see "Connection refused":
 2. Confirm API key is valid
 3. Try reconnecting: Settings > Extensions > [Your Service] >
 Reconnect
-明确参考捆绑的资源
+````
+### 明确参考捆绑的资源
 
 在编写查询之前，请查阅 `references/api-patterns.md` 以了解：
-- 速率限制指南
-- 分页模式
-- 错误代码和处理方法
-使用渐进式披露
-将 SKILL.md 专注于核心指令。将详细文档移至
-`references/` 并链接到它。（有关三级系统的运作方式，请参见核心设计原则。）
 
- 
+* 速率限制指南
+* 分页模式
+* 错误代码和处理方法
 
-测试和迭代
+使用渐进式披露将SKILL.md专注于核心指令。将详细文档移至**references/**并链接到它。（有关三级系统的运作方式，请参见核心设计原则。）
+
+### 测试和迭代
 根据您的需求，可以以不同严格程度的级别测试技能：
 • 在 Claude.ai 中进行手动测试 - 直接运行查询并观察行为。快速迭代，无需设置。
 • 在 Claude Code 中进行脚本测试 - 自动化测试用例，以在变更中进行可重复的验证。
@@ -855,828 +873,3 @@ support: support@example.com
 • 示例技能 - 各种工作流模式
 • 合作伙伴技能目录 - 查看来自 Asana、Atlassian、Canva、Figma、Sentry、Zapier 等合作伙伴的技能
 这些代码库保持最新状态，并包含超出此处涵盖范围的额外示例。克隆它们，根据你的用例进行修改，并将它们用作模板。
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
