@@ -1,3 +1,4 @@
+请将以下内容复制到你的shell脚本中，直接执行即可构建一个claudecode。
 ```shell
 #!/bin/bash
 
