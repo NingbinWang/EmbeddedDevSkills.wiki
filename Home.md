@@ -1,1 +1,1 @@
-Welcome to the EmbeddedDevelopmentSkills wiki!
+这是一个有关制作相应的Skills的教程wiki，目前仅支持中文
