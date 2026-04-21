@@ -18,3 +18,4 @@
             "value": "1000000"
         }
 ```
+注意请替换自己的ANTHROPIC_BASE_URL与ANTHROPIC_AUTH_TOKEN，一般需要自己去官网申请
