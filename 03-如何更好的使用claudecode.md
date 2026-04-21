@@ -1,4 +1,4 @@
-## vscode插件
+## vscode插件Claude Code for VS Code的使用
 在Claude Code for VS Code中，直接添加环境变量，让你哪怕没有安装claude也能够正常使用，只要有插件即可
 ```json
         {
@@ -19,3 +19,6 @@
         }
 ```
 注意请替换自己的ANTHROPIC_BASE_URL与ANTHROPIC_AUTH_TOKEN，一般需要自己去官网申请
+
+## 各类好用的命令
+* /clear -清空上下文
