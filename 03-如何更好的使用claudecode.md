@@ -1,1 +1,20 @@
-正在整理中
+## vscode插件
+在Claude Code for VS Code中，直接添加环境变量，让你哪怕没有安装claude也能够正常使用，只要有插件即可
+```json
+        {
+            "name": "ANTHROPIC_BASE_URL",
+            "value": "http://xxxxxxxxxx/anthropic/model"
+        },
+        {
+            "name": "ANTHROPIC_AUTH_TOKEN",
+            "value": "sk-xxxxxxxxxxxxxx"
+        },
+        {
+            "name": "ANTHROPIC_DEFAULT_HAIKU_MODEL",
+            "value": "Qwen3-Coder-Flash",
+        },
+        {
+            "name": "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+            "value": "1000000"
+        }
+```
