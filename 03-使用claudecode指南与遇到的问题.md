@@ -25,4 +25,10 @@
 
 ## token越界
 
-* /clear -清空上下文
+例如
+```
+API Error: 400 {"error":{"message":"This model's maximum context length is 102400 tokens. However, you requested 128700 tokens (63164 in the messages, 65536 in the completion). Please reduce the length of the messages or completion.","type":"invalid_request_error","param":null,"code":"invalid_request_error"}}
+```
+可以使用以下命令
+* /clear - 清空上下文
+* /context  - 查看上下文有哪些，是什么原因导致的
