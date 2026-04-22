@@ -20,5 +20,9 @@
 ```
 注意请替换自己的ANTHROPIC_BASE_URL与ANTHROPIC_AUTH_TOKEN，一般需要自己去官网申请
 
-## 各类好用的命令
+# 使用过程中遇到的问题
+总结遇到过的claude code问题
+
+## token越界
+
 * /clear -清空上下文
