@@ -248,7 +248,7 @@ echo -e "\033[31m请执行以下命令以使用claude\033[0m"
 echo -e "\033[31msource ~/.bashrc\033[0m"
 ```
 
-# 安装hermes agent
+# HermesAgent的安装
 
 ```shell
 #!/bin/bash
